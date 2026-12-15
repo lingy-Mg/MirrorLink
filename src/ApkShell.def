@@ -1,0 +1,4 @@
+LIBRARY "MirrorLink.ApkIcons.dll"
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

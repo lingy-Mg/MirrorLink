@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "product": "MirrorLink",
+  "architecture": "win64",
+  "runtime": "shared Windows App Runtime (Windows App SDK 2.3.1)",
+  "binaries": [
+    "MirrorLink.exe", "MirrorLink.ApkIcons.dll", "MirrorLink.pri", "MirrorLink.winmd",
+    "App.xbf", "MainWindow.xbf", "ApkWindow.xbf", "qq-group.png",
+    "Microsoft.WindowsAppRuntime.Bootstrap.dll",
+    "Microsoft.Web.WebView2.Core.dll", "Microsoft.Web.WebView2.Core.winmd"
+  ],
+  "documents": ["README.md", "RELEASE.md", "THIRD-PARTY.md", "MODEL-DATA.md", "CHANGELOG.md", "LICENSE"],
+  "licenses": [
+    "CppWinRT-MIT.txt", "FFmpeg-LGPL-2.1.txt", "libusb-LGPL-2.1.txt",
+    "libwebp-1.6.0.txt", "libwebp-PATENTS.txt", "LICENSE.txt", "miniz-3.1.0.txt",
+    "scrcpy-Apache-2.0.txt", "SDL-zlib.txt", "WindowsAppSDK.txt"
+  ],
+  "scrcpy": {
+    "version": "5.0.1",
+    "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip",
+    "sha256": "b12a2c4ee8be317422451fc7dcf8ee20a71b5ea7ef9ad73ddd825a25316227a5",
+    "directory": "scrcpy-win64-v5.0.1",
+    "files": [
+      "adb.exe", "AdbWinApi.dll", "AdbWinUsbApi.dll", "avcodec-63.dll", "avformat-63.dll",
+      "avutil-61.dll", "disconnected.png", "libusb-1.0.dll", "LICENSE.txt",
+      "scrcpy-server", "scrcpy.exe", "scrcpy.png", "SDL3.dll", "swresample-7.dll"
+    ]
+  }
+}

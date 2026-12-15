@@ -1,0 +1,8 @@
+namespace MirrorLink
+{
+    runtimeclass ManagerItem : Microsoft.UI.Xaml.Data.INotifyPropertyChanged { ManagerItem(); String Title{get;}; String Detail{get;}; String Glyph{get;}; String Modified{get;}; Microsoft.UI.Xaml.Media.ImageSource Icon{get;}; Microsoft.UI.Xaml.Visibility FallbackVisibility{get;}; }
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Controls.UserControl { MainWindow(); }
+    [default_interface]
+    runtimeclass ApkWindow : Microsoft.UI.Xaml.Window { ApkWindow(); }
+}

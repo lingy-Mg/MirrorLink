@@ -1,0 +1,90 @@
+name: Build and release
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirrorlink-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check release version
+        id: version
+        run: |
+          . ./scripts/Release.Common.ps1
+          $version = Get-ReleaseVersion
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw 'Tag and source version differ.' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.nuget/packages
+            artifacts/cache
+          key: windows-x64-${{ hashFiles('src/*.packages.lock.json', 'packaging/release.json') }}
+      - name: Build, package and verify isolated deployment
+        run: ./build.ps1 -DeployDirectory "$pwd/artifacts/ci-install"
+      - name: Upload validated release assets
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MirrorLink-${{ steps.version.outputs.version }}-win64
+          path: |
+            artifacts/archives/MirrorLink-${{ steps.version.outputs.version }}-win64.zip
+            artifacts/archives/MirrorLink-${{ steps.version.outputs.version }}-win64.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: MirrorLink-${{ needs.build.outputs.version }}-win64
+          path: artifacts/archives
+      - name: Verify downloaded assets and create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          $name = "MirrorLink-$env:RELEASE_VERSION-win64"
+          $archive = "$pwd/artifacts/archives/$name.zip"
+          Expand-Archive -LiteralPath $archive -DestinationPath artifacts/verify
+          ./scripts/verify-package.ps1 -Package "artifacts/verify/$name" -Archive $archive
+          $text = Get-Content CHANGELOG.md -Raw
+          $section = [regex]::Match($text, '(?ms)^## ' + [regex]::Escape($env:RELEASE_VERSION) + ' [^\r\n]*\r?\n(.*?)(?=^## |\z)').Groups[1].Value.Trim()
+          if (!$section) { throw 'Release notes missing.' }
+          $section | Set-Content artifacts/release-notes.md -Encoding utf8
+          gh release create "v$env:RELEASE_VERSION" $archive "$archive.sha256" --verify-tag --draft --title "镜连 $env:RELEASE_VERSION" --notes-file artifacts/release-notes.md
+          if ($LASTEXITCODE) { throw 'Draft release creation failed; existing release assets are never overwritten.' }

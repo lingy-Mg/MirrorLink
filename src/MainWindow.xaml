@@ -1,0 +1,370 @@
+<UserControl x:Class="MirrorLink.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:MirrorLink">
+ <Grid x:Name="Root" Background="{ThemeResource MirrorWindowBrush}">
+  <Grid.Resources>
+   <DataTemplate x:Key="AnnouncementTemplate">
+    <StackPanel MinWidth="370" Spacing="16">
+     <Grid ColumnSpacing="18">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="1" CornerRadius="9" Background="White" VerticalAlignment="Center">
+       <Image Source="ms-appx:///qq-group.png" Width="148" Height="148" AutomationProperties.Name="用手机 QQ 扫码加入软件交流群"/>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+       <TextBlock Text="加入 QQ 交流群" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2"/>
+       <TextBlock Text="用手机 QQ 扫码，或搜索群号" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}"/>
+       <TextBlock x:Name="GroupNumber" Text="1128143826" FontSize="21" FontWeight="SemiBold" IsTextSelectionEnabled="True" CharacterSpacing="45"/>
+       <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+        <Button x:Name="CopyGroupNumber" Content="复制群号" Style="{StaticResource PrimaryButtonStyle}" Padding="10,4" AutomationProperties.Name="复制 QQ 群号"/>
+        <HyperlinkButton Content="申请加群" NavigateUri="https://qm.qq.com/q/Wc251S4LOa" Padding="6,4" AutomationProperties.Name="打开 QQ 群邀请链接"/>
+       </StackPanel>
+       <TextBlock x:Name="CopyStatus" Visibility="Collapsed" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" AutomationProperties.LiveSetting="Polite"/>
+      </StackPanel>
+     </Grid>
+     <Border Height="1" Background="{ThemeResource MirrorLineBrush}"/>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <HyperlinkButton NavigateUri="https://github.com/lingy-Mg/MirrorLink" Padding="0,5" AutomationProperties.Name="镜连 GitHub 主页">
+       <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE80F;" FontSize="14"/><TextBlock Text="GitHub 主页"/></StackPanel>
+      </HyperlinkButton>
+      <HyperlinkButton Grid.Column="1" NavigateUri="https://github.com/lingy-Mg/MirrorLink/releases/latest" HorizontalAlignment="Center" Padding="0,5" AutomationProperties.Name="下载镜连最新版">
+       <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE896;" FontSize="14"/><TextBlock Text="下载最新版"/></StackPanel>
+      </HyperlinkButton>
+      <HyperlinkButton Grid.Column="2" NavigateUri="https://github.com/lingy-Mg/MirrorLink/issues" HorizontalAlignment="Right" Padding="0,5" AutomationProperties.Name="在 GitHub 反馈问题">
+       <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE90A;" FontSize="14"/><TextBlock Text="反馈问题"/></StackPanel>
+      </HyperlinkButton>
+     </Grid>
+    </StackPanel>
+   </DataTemplate>
+   <DataTemplate x:Key="DeviceCardTemplate">
+    <Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" BorderBrush="{ThemeResource MirrorLineBrush}" MinHeight="62" Padding="12,8">
+     <Grid ColumnSpacing="10">
+      <Grid.ColumnDefinitions>
+       <ColumnDefinition Width="31"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <FontIcon x:Name="Icon" FontSize="24" VerticalAlignment="Center"/>
+      <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+       <TextBlock x:Name="Name" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource MirrorTextBrush}" TextTrimming="CharacterEllipsis"/>
+       <Grid ColumnSpacing="6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Ellipse x:Name="Dot" Width="6" Height="6" VerticalAlignment="Center"/>
+        <TextBlock x:Name="State" Grid.Column="1"/>
+       </Grid>
+      </StackPanel>
+      <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="3">
+       <StackPanel Orientation="Horizontal" Spacing="6">
+        <FontIcon x:Name="TransportIcon" FontSize="13" Foreground="{ThemeResource MirrorTextBrush}" VerticalAlignment="Center"/>
+        <TextBlock x:Name="TransportLabel" Style="{StaticResource TransportLabelStyle}"/>
+       </StackPanel>
+       <TextBlock x:Name="ConnectionIdentifier" Style="{StaticResource TransportIdentifierStyle}"/>
+      </StackPanel>
+      <Grid Grid.Column="3" Width="163" ColumnSpacing="4" VerticalAlignment="Center">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="86"/><ColumnDefinition Width="29"/></Grid.ColumnDefinitions>
+       <Button x:Name="Manage" Content="管理" Style="{StaticResource QuietButtonStyle}" Padding="6,0" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+       <Button x:Name="Action" Grid.Column="1" Padding="5,0" MinHeight="34" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+       <Button x:Name="More" Grid.Column="2" Width="29" Padding="0" Style="{StaticResource QuietButtonStyle}" VerticalAlignment="Center" AutomationProperties.Name="更多操作"><FontIcon Glyph="&#xE712;" FontSize="14"/></Button>
+      </Grid>
+     </Grid>
+    </Border>
+   </DataTemplate>
+   <DataTemplate x:Key="ManagerRow" x:DataType="local:ManagerItem">
+    <Border Padding="12,8" Height="56" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,0,0,1">
+     <Grid ColumnSpacing="12">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Grid Width="30" Height="30" VerticalAlignment="Center">
+       <FontIcon Glyph="{x:Bind Glyph}" Visibility="{x:Bind FallbackVisibility, Mode=OneWay}" FontSize="21" Foreground="{ThemeResource MirrorAccentBrush}"/>
+       <Image Source="{x:Bind Icon, Mode=OneWay}" Stretch="Uniform" AutomationProperties.Name="应用图标"/>
+      </Grid>
+      <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+       <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Text="{x:Bind Detail}" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+     </Grid>
+    </Border>
+   </DataTemplate>
+   <DataTemplate x:Key="FileRow" x:DataType="local:ManagerItem">
+    <Border Height="44" Padding="12,0" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,0,0,1">
+     <Grid ColumnSpacing="8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="146"/></Grid.ColumnDefinitions>
+      <FontIcon Glyph="{x:Bind Glyph}" FontSize="17" Foreground="{ThemeResource MirrorAccentBrush}" VerticalAlignment="Center"/>
+      <TextBlock Grid.Column="1" Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTipService.ToolTip="{x:Bind Title}"/>
+      <TextBlock Grid.Column="2" Text="{x:Bind Detail}" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <TextBlock Grid.Column="3" Text="{x:Bind Modified}" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+     </Grid>
+    </Border>
+   </DataTemplate>
+   <Style x:Key="WorkspaceItemStyle" TargetType="ListViewItem">
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   </Style>
+   <Style x:Key="SettingsLabelStyle" TargetType="TextBlock">
+    <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextWrapping" Value="Wrap"/>
+   </Style>
+   <Style x:Key="SettingsThemeButtonStyle" TargetType="RadioButton" BasedOn="{StaticResource TabButtonStyle}">
+    <Setter Property="MinWidth" Value="0"/><Setter Property="Width" Value="68"/><Setter Property="Padding" Value="3,0"/>
+   </Style>
+   <Style x:Key="WorkspaceHintStyle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{ThemeResource MirrorMutedBrush}"/><Setter Property="TextWrapping" Value="Wrap"/>
+   </Style>
+  </Grid.Resources>
+  <Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <VisualStateManager.VisualStateGroups>
+   <VisualStateGroup>
+    <VisualState x:Name="WideLayout">
+     <VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="680"/></VisualState.StateTriggers>
+     <VisualState.Setters>
+      <Setter Target="DevicePane.Margin" Value="24,12,24,0"/>
+      <Setter Target="ManagerHost.Margin" Value="24,12,24,0"/>
+      <Setter Target="FooterContent.Padding" Value="24,9"/>
+     </VisualState.Setters>
+    </VisualState>
+   </VisualStateGroup>
+  </VisualStateManager.VisualStateGroups>
+  <Grid x:Name="DragArea" Margin="16,0,142,0">
+   <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+    <Border Background="{ThemeResource MirrorAccentBrush}" Width="21" Height="21" CornerRadius="6"><FontIcon Glyph="&#xE8EA;" FontSize="13" Foreground="{ThemeResource MirrorOnAccentBrush}"/></Border>
+    <TextBlock Text="镜连" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource MirrorTextBrush}" VerticalAlignment="Center"/>
+   </StackPanel>
+  </Grid>
+  <Grid x:Name="DevicePane" Grid.Row="1" Margin="16,12,16,0" RowSpacing="10">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid ColumnSpacing="10">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBlock Text="设备" FontSize="24" FontWeight="SemiBold" Foreground="{ThemeResource MirrorTextBrush}" AutomationProperties.HeadingLevel="Level1" VerticalAlignment="Center"/>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+     <FontIcon Glyph="&#xE701;" FontSize="13" Foreground="{ThemeResource MirrorAccentBrush}"/>
+     <TextBlock x:Name="SearchLabel" Text="局域网发现" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" VerticalAlignment="Center"/>
+    </StackPanel>
+    <Button x:Name="AddButton" Grid.Column="2" Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" AutomationProperties.Name="手动连接"><StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE710;" FontSize="12"/><TextBlock Text="手动连接" FontSize="13"/></StackPanel></Button>
+    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+     <Button x:Name="AnnouncementButton" Width="34" Padding="0" Style="{StaticResource QuietButtonStyle}" ToolTipService.ToolTip="公告 · QQ 交流群与下载" AutomationProperties.Name="公告">
+      <Viewbox Width="19" Height="19"><Canvas Width="24" Height="24">
+       <Path Style="{StaticResource ToolbarGlyphStyle}" Stroke="{ThemeResource MirrorAccentBrush}" Data="M8 8 L17 4 V18 L8 14 H4 A2 2 0 0 1 2 12 V10 A2 2 0 0 1 4 8 H8 V14 M5 14 L7 20 H10 L8 14 M20 8 L21 7 M20 11 H22 M20 14 L21 15"/>
+      </Canvas></Viewbox>
+     </Button>
+     <Button x:Name="SettingsButton" Width="34" Padding="0" Style="{StaticResource QuietButtonStyle}" ToolTipService.ToolTip="设置" AutomationProperties.Name="设置"><FontIcon Glyph="&#xE713;" FontSize="16"/></Button>
+    </StackPanel>
+   </Grid>
+   <InfoBar x:Name="Notice" x:Load="False" Grid.Row="1" IsOpen="False" IsClosable="True" Severity="Informational"/>
+   <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="13" Padding="0,0,2,14">
+     <StackPanel x:Name="ConnectedSection" Spacing="7" Visibility="Collapsed">
+      <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" Margin="1,0,0,0">
+       <TextBlock Text="已连接" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource MirrorTextBrush}" AutomationProperties.HeadingLevel="Level2"/>
+       <TextBlock x:Name="ConnectedCount" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" VerticalAlignment="Center"/>
+      </StackPanel>
+      <Border Style="{StaticResource PanelBorderStyle}"><StackPanel x:Name="ConnectedList"/></Border>
+     </StackPanel>
+     <StackPanel x:Name="AttentionSection" Spacing="7" Visibility="Collapsed">
+      <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" Margin="1,0,0,0">
+       <TextBlock Text="待处理" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource MirrorTextBrush}" AutomationProperties.HeadingLevel="Level2"/>
+       <TextBlock x:Name="AttentionCount" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" VerticalAlignment="Center"/>
+      </StackPanel>
+      <Border Style="{StaticResource PanelBorderStyle}"><StackPanel x:Name="AttentionList"/></Border>
+     </StackPanel>
+     <StackPanel x:Name="DiscoveredSection" Spacing="7" Visibility="Collapsed">
+      <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" Margin="1,0,0,0">
+       <FontIcon Glyph="" FontSize="13" Foreground="{ThemeResource MirrorAccentBrush}"/>
+       <TextBlock Text="已发现" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource MirrorAccentBrush}" AutomationProperties.HeadingLevel="Level2"/>
+       <TextBlock x:Name="DiscoveredCount" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" VerticalAlignment="Center"/>
+      </StackPanel>
+      <Border Style="{StaticResource PanelBorderStyle}"><StackPanel x:Name="DiscoveredList"/></Border>
+     </StackPanel>
+     <StackPanel x:Name="RecentSection" Spacing="7" Visibility="Collapsed">
+      <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" Margin="1,0,0,0">
+       <TextBlock Text="最近连接" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource MirrorTextBrush}" AutomationProperties.HeadingLevel="Level2"/>
+       <TextBlock x:Name="RecentCount" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" VerticalAlignment="Center"/>
+      </StackPanel>
+      <Border Style="{StaticResource PanelBorderStyle}"><StackPanel x:Name="RecentList"/></Border>
+     </StackPanel>
+     <Border x:Name="EmptyState" x:Load="False" Padding="20,40" Visibility="Collapsed">
+      <StackPanel HorizontalAlignment="Center" Spacing="12">
+       <FontIcon Glyph="&#xE8EA;" FontSize="38" Foreground="{ThemeResource MirrorAccentBrush}"/>
+       <TextBlock Text="还没有设备" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+       <TextBlock Text="插入 USB 并允许调试，或在手机上开启无线调试。" TextAlignment="Center" TextWrapping="Wrap" FontSize="13" Foreground="{ThemeResource MirrorMutedBrush}"/>
+       <Button x:Name="EmptyConnect" Content="连接无线设备" HorizontalAlignment="Center"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+  <Grid x:Name="SettingsPane" x:Load="False" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel Margin="24,12,24,12" Orientation="Horizontal" Spacing="10">
+    <Button x:Name="SettingsBack" Width="36" Padding="0" Style="{StaticResource QuietButtonStyle}" AutomationProperties.Name="返回设备" ToolTipService.ToolTip="返回设备"><FontIcon Glyph="&#xE72B;" FontSize="16"/></Button>
+    <TextBlock Text="设置" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1"/>
+   </StackPanel>
+   <ScrollViewer x:Name="SettingsScroll" Grid.Row="1" Padding="24,0,24,14" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="10">
+     <TextBlock Text="外观与投屏" Style="{StaticResource WorkspaceHintStyle}" AutomationProperties.HeadingLevel="Level2"/>
+     <Border Style="{StaticResource PanelBorderStyle}">
+      <StackPanel>
+       <Grid Padding="16,10" MinHeight="56" ColumnSpacing="14">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="222"/></Grid.ColumnDefinitions>
+        <FontIcon Glyph="&#xE706;" FontSize="16" Foreground="{ThemeResource MirrorAccentBrush}"/>
+        <TextBlock Grid.Column="1" Text="外观" Style="{StaticResource SettingsLabelStyle}" VerticalAlignment="Center"/>
+        <RadioButtons x:Name="ThemeChoices" Grid.Column="2" MaxColumns="3" VerticalAlignment="Center" AutomationProperties.Name="外观">
+         <RadioButton Content="跟随系统" Style="{StaticResource SettingsThemeButtonStyle}"/><RadioButton Content="浅色" Style="{StaticResource SettingsThemeButtonStyle}"/><RadioButton Content="深色" Style="{StaticResource SettingsThemeButtonStyle}"/>
+        </RadioButtons>
+       </Grid>
+       <Border BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,1,0,0">
+        <Grid Padding="16,10" MinHeight="56" ColumnSpacing="14">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="222"/></Grid.ColumnDefinitions>
+         <FontIcon Glyph="&#xE7F4;" FontSize="16" Foreground="{ThemeResource MirrorAccentBrush}"/>
+         <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center"><TextBlock Text="投屏画质" Style="{StaticResource SettingsLabelStyle}"/><TextBlock Text="下次启动投屏时生效" Style="{StaticResource WorkspaceHintStyle}"/></StackPanel>
+         <ComboBox x:Name="QualityChoice" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" AutomationProperties.Name="投屏画质"><x:String>流畅 · 1024 / 30 FPS</x:String><x:String>均衡 · 1920 / 60 FPS</x:String><x:String>清晰 · 原始尺寸 / 60 FPS</x:String></ComboBox>
+        </Grid>
+       </Border>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="设备连接" Style="{StaticResource WorkspaceHintStyle}" Margin="0,4,0,0" AutomationProperties.HeadingLevel="Level2"/>
+     <Border Style="{StaticResource PanelBorderStyle}">
+      <StackPanel>
+       <Grid Padding="16,10" MinHeight="56" ColumnSpacing="14">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <FontIcon Glyph="&#xE701;" FontSize="16" Foreground="{ThemeResource MirrorAccentBrush}"/>
+        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center"><TextBlock Text="自动发现无线设备" Style="{StaticResource SettingsLabelStyle}"/><TextBlock Text="仅搜索局域网，需要手动配对" Style="{StaticResource WorkspaceHintStyle}"/></StackPanel>
+        <ToggleSwitch x:Name="SearchSetting" Grid.Column="2" MinWidth="0" OnContent="开" OffContent="关" AutomationProperties.Name="自动发现无线设备" VerticalAlignment="Center"/>
+       </Grid>
+       <Border BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,1,0,0">
+        <Grid Padding="16,10" MinHeight="56" ColumnSpacing="14">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <FontIcon Glyph="&#xE72C;" FontSize="16" Foreground="{ThemeResource MirrorAccentBrush}"/>
+         <TextBlock Grid.Column="1" Text="启动时尝试重连最近设备" Style="{StaticResource SettingsLabelStyle}" VerticalAlignment="Center"/>
+         <ToggleSwitch x:Name="ReconnectSetting" Grid.Column="2" MinWidth="0" OnContent="开" OffContent="关" AutomationProperties.Name="启动时尝试重连最近设备" VerticalAlignment="Center"/>
+        </Grid>
+       </Border>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="系统集成" Style="{StaticResource WorkspaceHintStyle}" Margin="0,4,0,0" AutomationProperties.HeadingLevel="Level2"/>
+     <Border Style="{StaticResource PanelBorderStyle}">
+      <StackPanel>
+       <Grid Padding="16,10" MinHeight="56" ColumnSpacing="14">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <FontIcon Glyph="&#xE7B8;" FontSize="16" Foreground="{ThemeResource MirrorAccentBrush}"/>
+        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center"><TextBlock Text="APK 打开方式" Style="{StaticResource SettingsLabelStyle}"/><TextBlock Text="关联立即生效，默认程序在 Windows 中选择" Style="{StaticResource WorkspaceHintStyle}"/></StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+         <Button x:Name="SetApkAssociation" Content="设为 APK 默认程序"/>
+         <Button x:Name="ApkAssociationMore" Width="30" Padding="0" Style="{StaticResource QuietButtonStyle}" AutomationProperties.Name="更多关联操作" ToolTipService.ToolTip="更多关联操作">
+          <FontIcon Glyph="&#xE712;" FontSize="14"/>
+          <Button.Flyout><MenuFlyout><MenuFlyoutItem x:Name="ClearApkAssociation" Text="移除 APK 关联"/></MenuFlyout></Button.Flyout>
+         </Button>
+        </StackPanel>
+       </Grid>
+       <Expander x:Name="ToolsSetting" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <Expander.Header>
+         <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <FontIcon Glyph="&#xE756;" FontSize="16" Foreground="{ThemeResource MirrorAccentBrush}"/>
+          <TextBlock Grid.Column="1" Text="工具与版本" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <TextBlock x:Name="SettingsVersion" Grid.Column="2" Style="{StaticResource WorkspaceHintStyle}" VerticalAlignment="Center"/>
+         </Grid>
+        </Expander.Header>
+        <StackPanel Spacing="8">
+         <TextBox x:Name="ToolFolderSetting" Header="自定义 scrcpy 工具文件夹" PlaceholderText="留空使用随软件提供的工具"/>
+         <TextBlock Text="目录需包含 adb.exe、scrcpy.exe、scrcpy-server 及其 DLL。关闭主窗口后，投屏可继续。" Style="{StaticResource WorkspaceHintStyle}"/>
+        </StackPanel>
+       </Expander>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+   <Border Grid.Row="2" Background="{ThemeResource MirrorSurfaceBrush}" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,1,0,0" Padding="24,10">
+    <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBlock x:Name="SettingsStatus" Style="{StaticResource WorkspaceHintStyle}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+     <Button x:Name="SettingsCancel" Grid.Column="1" Content="取消" MinWidth="80"/>
+     <Button x:Name="SettingsSave" Grid.Column="2" Content="保存" MinWidth="80" Style="{StaticResource PrimaryButtonStyle}"/>
+    </Grid>
+   </Border>
+  </Grid>
+  <Grid x:Name="ManagerHost" Grid.Row="1" Grid.RowSpan="2" Margin="16,12,16,0">
+  <Grid x:Name="ManagerPane" x:Load="False" Visibility="Collapsed" RowSpacing="12">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Button x:Name="BackButton" Width="36" Height="36" Padding="0" AutomationProperties.Name="返回设备"><FontIcon Glyph="&#xE72B;" FontSize="16"/></Button>
+    <StackPanel Grid.Column="1" Spacing="3"><TextBlock x:Name="ManagerTitle" FontSize="21" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" AutomationProperties.HeadingLevel="Level1"/><TextBlock x:Name="ManagerSubtitle" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MirrorMutedBrush}"/></StackPanel>
+    <Button x:Name="TerminalButton" Grid.Column="2" Content="ADB 终端" Style="{StaticResource QuietButtonStyle}" VerticalAlignment="Center"/>
+   </Grid>
+   <Border Grid.Row="1" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,0,0,1">
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><RadioButtons x:Name="ManagerTabs" MaxColumns="2" SelectedIndex="0" AutomationProperties.Name="设备管理页面"><RadioButton Content="应用" Style="{StaticResource TabButtonStyle}"/><RadioButton Content="文件" Style="{StaticResource TabButtonStyle}"/></RadioButtons><TextBlock x:Name="ManagerCount" Grid.Column="1" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" VerticalAlignment="Center"/></Grid>
+   </Border>
+   <Grid x:Name="AppsPane" Grid.Row="2" RowSpacing="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid ColumnSpacing="8">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBox x:Name="AppSearch" PlaceholderText="搜索应用名称或包名" AutomationProperties.Name="搜索应用名称或包名"/>
+     <ComboBox x:Name="AppFilter" Grid.Column="1" SelectedIndex="0" HorizontalAlignment="Stretch" AutomationProperties.Name="应用筛选"><x:String>用户应用</x:String><x:String>系统应用</x:String><x:String>全部应用</x:String><x:String>已禁用</x:String></ComboBox>
+     <Button x:Name="AppsRefresh" Grid.Column="2" Width="34" Height="34" Padding="0" AutomationProperties.Name="刷新应用" ToolTipService.ToolTip="刷新应用"><FontIcon Glyph="&#xE72C;" FontSize="15"/></Button>
+     <Button x:Name="InstallButton" Grid.Column="3" Content="＋ 安装 APK" AutomationProperties.Name="安装 APK" Style="{StaticResource PrimaryButtonStyle}"/>
+    </Grid>
+    <Grid x:Name="AppBody" Grid.Row="1" VerticalAlignment="Top">
+     <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <ListView x:Name="AppList" Padding="0" ItemTemplate="{StaticResource ManagerRow}" ItemContainerStyle="{StaticResource WorkspaceItemStyle}" AutomationProperties.Name="应用列表" SelectionMode="Single" VerticalAlignment="Top" Background="{ThemeResource MirrorSurfaceBrush}" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="1" CornerRadius="9"/>
+     <TextBlock x:Name="AppEmpty" Margin="14,18,0,0" Style="{StaticResource WorkspaceHintStyle}" IsHitTestVisible="False"/>
+     <Border x:Name="AppDetails" Grid.Row="1" Margin="0,10,0,0" Padding="12" VerticalAlignment="Top" Style="{StaticResource PanelBorderStyle}" Visibility="Collapsed">
+      <StackPanel x:Name="AppDetailsLayout" Orientation="Horizontal" VerticalAlignment="Center" Spacing="12">
+       <Grid ColumnSpacing="10" MaxWidth="320">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <FontIcon x:Name="SelectedAppGlyph" Glyph="&#xE71D;" FontSize="21" Foreground="{ThemeResource MirrorAccentBrush}"/>
+        <Image x:Name="SelectedAppIcon" Width="30" Height="30" Stretch="Uniform"/>
+        <StackPanel Grid.Column="1" Spacing="2"><TextBlock x:Name="SelectedAppName" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="SelectedAppPackage" FontSize="12" Foreground="{ThemeResource MirrorMutedBrush}" TextTrimming="CharacterEllipsis"/></StackPanel>
+       </Grid>
+       <Border x:Name="AppDetailMeta" Visibility="Collapsed" Padding="0,10,0,2" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,1,0,0">
+        <Grid RowSpacing="7">
+         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <TextBlock Text="应用类型" Style="{StaticResource WorkspaceHintStyle}"/><TextBlock x:Name="SelectedAppType" Grid.Column="1" HorizontalAlignment="Right"/>
+         <TextBlock Grid.Row="1" Text="当前用户" Style="{StaticResource WorkspaceHintStyle}"/><TextBlock x:Name="SelectedAppUser" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right"/>
+         <TextBlock Grid.Row="2" Text="应用状态" Style="{StaticResource WorkspaceHintStyle}"/><TextBlock x:Name="SelectedAppState" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right"/>
+        </Grid>
+       </Border>
+       <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button x:Name="ToggleAppButton" Content="禁用" MinWidth="70"/>
+        <Button x:Name="UninstallButton" Content="卸载" MinWidth="70" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+    </Grid>
+   </Grid>
+   <Grid x:Name="FilesPane" Grid.Row="2" Visibility="Collapsed" RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid ColumnSpacing="8">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Button x:Name="UpButton" Width="34" Height="34" Padding="0" AutomationProperties.Name="上一级目录" ToolTipService.ToolTip="上一级目录"><FontIcon Glyph="&#xE74A;" FontSize="14"/></Button>
+     <Border x:Name="FilePathBar" Grid.Column="1" Style="{StaticResource PanelBorderStyle}">
+      <Grid ColumnSpacing="3"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <StackPanel x:Name="PathSegments" Orientation="Horizontal" Padding="4,0" VerticalAlignment="Center" Spacing="2"/>
+       <Button x:Name="EditFilePath" Grid.Column="1" Width="34" Height="34" Padding="0" Style="{StaticResource QuietButtonStyle}" AutomationProperties.Name="编辑设备路径" ToolTipService.ToolTip="编辑设备路径"><FontIcon Glyph="&#xE70F;" FontSize="14"/></Button>
+      </Grid>
+     </Border>
+     <TextBox x:Name="FilePath" Grid.Column="1" Visibility="Collapsed" PlaceholderText="设备路径，回车打开" AutomationProperties.Name="设备路径"/>
+     <Button x:Name="FilesRefresh" Grid.Column="2" Width="34" Height="34" Padding="0" AutomationProperties.Name="刷新文件" ToolTipService.ToolTip="刷新文件"><FontIcon Glyph="&#xE72C;" FontSize="15"/></Button>
+     <Button x:Name="PushButton" Grid.Column="3" Content="推送文件" Style="{StaticResource PrimaryButtonStyle}"/>
+    </Grid>
+    <Grid x:Name="FileBody" Grid.Row="1" VerticalAlignment="Top">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border x:Name="FileColumnHeaders" Background="{ThemeResource MirrorSurfaceBrush}" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="1,1,1,0" CornerRadius="9,9,0,0" Padding="12,8">
+      <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="146"/></Grid.ColumnDefinitions>
+       <TextBlock Text="名称" Style="{StaticResource WorkspaceHintStyle}"/><TextBlock Grid.Column="1" Text="大小" Style="{StaticResource WorkspaceHintStyle}" HorizontalAlignment="Right"/><TextBlock Grid.Column="2" Text="修改时间" Style="{StaticResource WorkspaceHintStyle}" HorizontalAlignment="Right"/>
+      </Grid>
+     </Border>
+     <ListView x:Name="FileList" Padding="0" Grid.Row="1" ItemTemplate="{StaticResource FileRow}" ItemContainerStyle="{StaticResource WorkspaceItemStyle}" AutomationProperties.Name="文件列表" SelectionMode="Single" VerticalAlignment="Top" Background="{ThemeResource MirrorSurfaceBrush}" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="1" CornerRadius="0,0,9,9"/>
+     <TextBlock x:Name="FileEmpty" Grid.Row="1" Margin="14,14,0,0" Style="{StaticResource WorkspaceHintStyle}" IsHitTestVisible="False"/>
+    <Border x:Name="FileSelectionBar" Grid.Row="2" Margin="0,10,0,0" Style="{StaticResource PanelBorderStyle}" Padding="12,8" Visibility="Collapsed">
+     <Grid ColumnSpacing="10"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <FontIcon x:Name="SelectedFileGlyph" FontSize="18" Foreground="{ThemeResource MirrorAccentBrush}"/>
+      <StackPanel Grid.Column="1" Spacing="2"><TextBlock x:Name="SelectedFileName" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="SelectedFileType" Style="{StaticResource WorkspaceHintStyle}"/></StackPanel>
+      <Button x:Name="FileInfoButton" Grid.Column="2" Content="详情" VerticalAlignment="Center"/>
+      <Button x:Name="DownloadButton" Grid.Column="3" Content="下载" Style="{StaticResource CastButtonStyle}" VerticalAlignment="Center"/>
+     </Grid>
+    </Border>
+    </Grid>
+   </Grid>
+   <Grid Grid.Row="3" ColumnSpacing="8" Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Spacing="6"><StackPanel x:Name="JobProgressPanel" Spacing="5" Visibility="Collapsed"><ProgressBar x:Name="JobProgress" Minimum="0" Maximum="100" IsIndeterminate="True" HorizontalAlignment="Stretch" AutomationProperties.Name="安装或文件传输进度"/><TextBlock x:Name="JobProgressText" FontSize="11" Foreground="{ThemeResource MirrorMutedBrush}" TextTrimming="CharacterEllipsis"/></StackPanel><TextBlock x:Name="ManagerStatus" FontSize="12" TextWrapping="Wrap" MaxHeight="65" Foreground="{ThemeResource MirrorMutedBrush}" AutomationProperties.LiveSetting="Polite"/></StackPanel><Button x:Name="CancelJob" Grid.Column="1" Content="取消" Visibility="Collapsed" VerticalAlignment="Bottom"/></Grid>
+  </Grid>
+  </Grid>
+  <Border x:Name="DeviceFooter" Grid.Row="2" Background="{ThemeResource MirrorSurfaceBrush}" BorderBrush="{ThemeResource MirrorLineBrush}" BorderThickness="0,1,0,0" Margin="0,8,0,0">
+   <StackPanel x:Name="FooterContent" Padding="16,9" MinHeight="42" Orientation="Horizontal" Spacing="8">
+    <ProgressRing x:Name="BusyRing" x:Load="False" Width="14" Height="14" IsActive="False" Visibility="Collapsed" VerticalAlignment="Center"/>
+    <TextBlock x:Name="Status" Text="正在读取设备…" FontSize="12" TextTrimming="CharacterEllipsis" MaxWidth="560" Foreground="{ThemeResource MirrorMutedBrush}" VerticalAlignment="Center"/>
+   </StackPanel>
+  </Border>
+ </Grid>
+</UserControl>

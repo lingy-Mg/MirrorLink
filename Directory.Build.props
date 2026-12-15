@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <BuildRoot Condition="'$(BuildRoot)' == ''">$(MSBuildThisFileDirectory)artifacts\build\</BuildRoot>
+    <BuildRoot>$([MSBuild]::EnsureTrailingSlash('$(BuildRoot)'))</BuildRoot>
+    <BaseIntermediateOutputPath>$(BuildRoot)nuget\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)\$(MSBuildProjectName).packages.lock.json</NuGetLockFilePath>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+  </PropertyGroup>
+  <!-- Keep the PDB name for symbol lookup without publishing the build machine's path. -->
+  <ItemDefinitionGroup>
+    <Link>
+      <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 私密报告安全问题
+    url: https://github.com/lingy-Mg/MirrorLink/security/advisories/new
+    about: 涉及安全风险或数据泄露时，请私下反馈。
+  - name: 加入 QQ 交流群
+    url: https://qm.qq.com/q/Wc251S4LOa
+    about: 用 QQ 搜索群号 1128143826，或打开邀请链接。

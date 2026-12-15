@@ -1,0 +1,19 @@
+name: 功能建议
+description: 提出设备连接、投屏或管理方面的改进
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: 使用场景
+      description: 你想完成什么操作？现在遇到了什么困难？
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 希望如何改进
+      description: 可以举一个操作前后的例子。如附截图，请先遮挡个人信息。
+    validations:
+      required: true

@@ -1,0 +1,81 @@
+# All generated output belongs here.
+/artifacts/
+# Local workstation instructions and validation notes can contain private paths.
+/AGENTS.md
+/VALIDATION*.md
+# Legacy locations: keep ignored until every old checkout is migrated.
+/build/
+/dist/
+/dist-*/
+/发布版/
+/.work/
+/out/
+/releases/
+/packages/
+
+# Visual Studio, MSBuild, NuGet and Python caches.
+.vs/
+.vscode/
+**/obj/
+**/bin/
+**/Generated Files/
+**/generated/
+__pycache__/
+*.py[cod]
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+*.obj
+*.pch
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.lib
+*.exp
+*.exe
+*.dll
+*.winmd
+*.xbf
+*.pri
+*.tlog
+
+# Packages/downloads are Release assets, never source commits.
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.nupkg
+*.msix
+*.msixbundle
+*.apk
+*.aab
+
+# Diagnostics and local/device data.
+*.log
+*.binlog
+*.dmp
+*.etl
+/*-results.txt
+/.mirrorlink-deployment.json
+/.mirrorlink-deploy.lock
+settings.ini
+devices.dat
+apk-target.dat
+adbkey*
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Intentionally track assets/mirrorlink-packages.dex, icons, licenses,
+# vendored C/C++ source and NuGet *.packages.lock.json files.

@@ -1,0 +1,31 @@
+name: 报告问题
+description: 说明连接、投屏、安装或文件管理中遇到的故障
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先移除序列号、IP、用户名、配对码和个人文件名。涉及安全风险请使用 [私密报告](https://github.com/lingy-Mg/MirrorLink/security/advisories/new)。
+  - type: input
+    id: environment
+    attributes:
+      label: 使用环境
+      description: 镜连版本可在设置中的「工具与版本」查看。
+      placeholder: 镜连 1.5.8、Windows 11、Android 15、USB 连接
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: 从打开镜连开始，按顺序描述操作。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望和实际结果
+      description: 如有报错，附上脱敏后的错误提示。请说明是否每次都能复现。
+    validations:
+      required: true

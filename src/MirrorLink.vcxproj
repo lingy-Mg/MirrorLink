@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="NuGet">
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <NuGetTargetMoniker>native,Version=v0.0</NuGetTargetMoniker>
+    <NuGetTargetPlatformIdentifier>Windows</NuGetTargetPlatformIdentifier>
+    <NuGetTargetPlatformVersion>10.0.26100.0</NuGetTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9B65D53B-CE46-4282-AAB0-8314C04821EC}</ProjectGuid>
+    <ProjectName>MirrorLink</ProjectName><RootNamespace>MirrorLink</RootNamespace>
+    <CppWinRTOptimized>true</CppWinRTOptimized><CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin><DefaultLanguage>zh-CN</DefaultLanguage>
+    <AppContainerApplication>false</AppContainerApplication><ApplicationType>Windows Store</ApplicationType><ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion><WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI><WindowsPackageType>None</WindowsPackageType><AppxPackage>false</AppxPackage>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <DisableWindowsAppSDKMLAutoInitialize>true</DisableWindowsAppSDKMLAutoInitialize>
+    <RuntimeIdentifiers>win10-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType><PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)'=='17.0'">v143</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries><CharacterSet>Unicode</CharacterSet><DesktopCompatible>true</DesktopCompatible><WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(BuildRoot)bin\</OutDir>
+    <GeneratedFilesDir>$(BuildRoot)generated\</GeneratedFilesDir>
+    <IntDir>$(BuildRoot)obj\</IntDir>
+    <AppxPriInitialPath></AppxPriInitialPath><LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><LanguageStandard>stdcpp20</LanguageStandard><PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile><WarningLevel>Level3</WarningLevel><AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions><PreprocessorDefinitions>NDEBUG;NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions><RuntimeLibrary>MultiThreaded</RuntimeLibrary></ClCompile>
+    <Link><SubSystem>Windows</SubSystem><AdditionalDependencies>ws2_32.lib;iphlpapi.lib;windowsapp.lib;shlwapi.lib;crypt32.lib;advapi32.lib;shell32.lib;windowscodecs.lib;d3d11.lib;d2d1.lib;dxgi.lib;ole32.lib;dwmapi.lib;comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies><EnableCOMDATFolding>true</EnableCOMDATFolding><OptimizeReferences>true</OptimizeReferences></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Content Include="..\assets\qq-group.png">
+      <Link>qq-group.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.3.1" />
+    <PackageReference Include="Microsoft.Windows.CppWinRT" Version="3.0.260818.1" />
+  </ItemGroup>
+  <ItemGroup><Manifest Include="app.manifest" /><Midl Include="Project.idl" /><ApplicationDefinition Include="App.xaml" /><Page Include="MainWindow.xaml" /><Page Include="ApkWindow.xaml" /></ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Apk.h"/><ClInclude Include="Association.h"/><ClInclude Include="WindowTheme.h"/><ClInclude Include="MirrorToolbar.h"/><ClInclude Include="AdbSocket.h"/><ClInclude Include="AdbDiagnostics.h"/><ClInclude Include="CastInput.h"/>
+    <ClInclude Include="ApkWindow.xaml.h"><DependentUpon>ApkWindow.xaml</DependentUpon></ClInclude>
+    <ClCompile Include="ApkWindow.xaml.cpp"/>
+    <ClCompile Include="Association.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="InstallTarget.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ProjectReference Include="ApkAssets.vcxproj"><Project>{270EE47A-0698-4268-956D-52B68112553F}</Project></ProjectReference>
+  </ItemGroup>
+  <ItemGroup><ClInclude Include="pch.h" /><ClInclude Include="Version.h" /><ClInclude Include="ManagerItem.h" /><ClInclude Include="App.xaml.h"><DependentUpon>App.xaml</DependentUpon></ClInclude><ClInclude Include="MainWindow.xaml.h"><DependentUpon>MainWindow.xaml</DependentUpon></ClInclude><ClInclude Include="Core.h" /></ItemGroup>
+  <ItemGroup><ClCompile Include="pch.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile><ClCompile Include="App.xaml.cpp" /><ClCompile Include="MainWindow.xaml.cpp" /><ClCompile Include="Core.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile><ClCompile Include="$(GeneratedFilesDir)module.g.cpp" /></ItemGroup>
+  <ItemGroup><ResourceCompile Include="App.rc" /><ClCompile Include="Management.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile><ClCompile Include="CastInput.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile><ClCompile Include="AdbClient.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile><ClCompile Include="DeviceHistory.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile><ClCompile Include="Models.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile><ClCompile Include="ManagerView.cpp" /><ClCompile Include="MirrorToolbar.cpp" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
